@@ -1,0 +1,7 @@
+# DSPy tutor-optimization experiment — offline research tooling only.
+# Install into a dedicated env (NOT a base/system python):
+#   python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+# or a conda env.
+dspy==3.2.1          # pulls litellm (the LLM gateway) transitively
+optuna==4.9.0        # required by MIPROv2 (the optimizer)
+pypdf==6.14.2        # only for reading the rubric guideline PDF; not needed at run time

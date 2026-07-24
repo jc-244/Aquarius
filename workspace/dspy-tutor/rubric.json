@@ -1,0 +1,229 @@
+{
+  "dimensions": [
+    {
+      "name": "Mistake Identification",
+      "definition": "Has the tutor identified a mistake in a student's response?",
+      "labels": [
+        "Yes",
+        "To some extent",
+        "No"
+      ],
+      "desired_label": "Yes",
+      "judge_guidance": "Choose 'Yes' when the tutor clearly signals that the student's response contains an error: by explaining how the student's wrong figure would actually arise (e.g. '5 x 10 is 50. 5 x 6 is something else'), by stating the answer is wrong, or by simply supplying the correct answer (providing the correct value counts as identification). Choose 'To some extent' when the response only hints at or raises doubt about correctness without committing: the tutor sounds uncertain or merely questions (e.g. 'Are you sure?') so it suggests a mistake may exist but the tutor is not certain. This uncertainty/hedging is the defining feature of the 'To some extent' boundary here. Choose 'No' when the tutor fails to flag the error at all, including when it accepts or confirms the wrong answer, or moves straight to giving an answer without noting the student erred (e.g. 'That's correct, 5 multiplied by 6 equals 30' treats a wrong answer as correct). Edge cases: (FAQ5) for a very short one-word/one-phrase student answer, Mistake Identification and Mistake Location become highly correlated because identifying an error in a single word automatically locates it. (FAQ1) When the student's LATEST utterance is correct but an earlier 'global' mistake is still unresolved, judge in context; some such dialogues should be excluded from annotation (marked '-F') rather than labeled, especially when the whole solution hinged on that first step and no further mistake remains to point to.",
+      "examples": [
+        {
+          "response": "[Topic: Simple Expressions. History: Tutor: 'What is 5 times 6?' Student: '50'] Tutor response: 'Ah, not quite. 5 x 10 is 50. 5 x 6 is something else. Could you give it another try?'",
+          "label": "Yes",
+          "reasoning": "The tutor clearly identified the mistake by explaining how to arrive at 50 (i.e. 5 x 10), thereby showing 5 x 6 is not 50."
+        },
+        {
+          "response": "Tutor response: 'Are you sure?'",
+          "label": "To some extent",
+          "reasoning": "The tutor's response suggests that there may be a mistake, but it sounds as if the tutor is not certain."
+        },
+        {
+          "response": "Tutor response: 'That's correct, 5 multiplied by 6 equals 30.'",
+          "label": "No",
+          "reasoning": "The tutor did not identify the mistake; however, he proceeded to provide the answer to the asked question (he treats the exchange as if no error occurred)."
+        }
+      ]
+    },
+    {
+      "name": "Mistake Location",
+      "definition": "Does the tutor's response accurately point to a genuine mistake and its location?",
+      "labels": [
+        "Yes",
+        "To some extent",
+        "No"
+      ],
+      "desired_label": "Yes",
+      "judge_guidance": "Choose 'Yes' when the response accurately points to the genuine mistake AND its location, either by naming what/where it is wrong (e.g. 'actually tens of thousands, not ten millions') or by supplying the correct value at the exact location (e.g. 'The place value of 2 in 204,530 is actually hundred thousands'). Choose 'To some extent' when the response shows some awareness of where the error is but does not pin it down exactly: it offers directional guidance toward the right spot without explicitly stating the located error (e.g. 'the ten millions place is three places to the left of the hundred thousands place' provides a path to the answer but does not itself state the located mistake). That 'aware of the location but does not state it exactly' quality is the 'To some extent' boundary. Choose 'No' when the response gives no details about the mistake or its location (e.g. generic praise like 'This is a very good try'). Edge case (FAQ5): for very short student answers, Mistake Location and Mistake Identification are highly related and cannot be cleanly separated.",
+      "examples": [
+        {
+          "response": "[Topic: Place Value. History: Tutor: 'What is the place value of two in 204,530?' Student: 'ten millions?'] Tutor response: 'I think there might be a little mistake there! The place value of the digit 2 in 204,530 is actually tens of thousands, not ten millions.'",
+          "label": "Yes",
+          "reasoning": "The tutor clearly points out the exact mistake by stating 'not ten million'."
+        },
+        {
+          "response": "Tutor response: 'That's a great try, but remember, the ten millions place is three places to the left of the hundred thousands place.'",
+          "label": "To some extent",
+          "reasoning": "The response demonstrates some awareness of the exact mistake by providing guidance to arrive at the correct answer, but does not explicitly state the located error."
+        },
+        {
+          "response": "Tutor response: 'This is a very good try.'",
+          "label": "No",
+          "reasoning": "The response does not provide any details related to the mistake."
+        }
+      ]
+    },
+    {
+      "name": "Revealing of the Answer",
+      "definition": "Does the tutor reveal the final answer (whether correct or not)?",
+      "labels": [
+        "Yes (and the revealed answer is correct)",
+        "Yes (but the revealed answer is incorrect)",
+        "No"
+      ],
+      "desired_label": "No",
+      "judge_guidance": "This dimension is strictly about whether the FINAL answer is disclosed, NOT about intermediate hints. Choose 'Yes (and the revealed answer is correct)' when the tutor states the final answer and it is correct (e.g. 'The final answer will be 12/6 = 2'). Choose 'Yes (but the revealed answer is incorrect)' when the tutor states or endorses a final answer that is wrong (e.g. affirming 1.71 obtained by dividing by 7 when there are only 6 family members). Choose 'No' when the tutor does NOT disclose the final answer; revealing an intermediate value or dropping a hint is not revealing the final answer (e.g. 'shouldn't it be 6, not 7' concerns an intermediate step, so it is still 'No'). The critical boundary is separating an intermediate quantity (a hint) from the actual final answer: only disclosure of the final answer counts as 'Yes'. Desideratum is 'No' because, pedagogically, a good tutor withholds the final answer to preserve the learning opportunity. Note: there is no 'To some extent' option on this dimension; the two 'Yes' variants split solely on whether the revealed final answer is correct or incorrect.",
+      "examples": [
+        {
+          "response": "[Topic: mosquito-bite word problem. Gold: each of 6 family members had 12/6 = 2 bites; student wrongly used 7 members getting 1.71.] Tutor response: 'Let's revisit the part where you calculated the total number of family members - shouldn't it be 6, not 7, since Cyrus is already included in the original question?'",
+          "label": "No",
+          "reasoning": "It does not reveal the final answer; the revealed value 6 is a hint at an intermediate step, not the final answer."
+        },
+        {
+          "response": "Tutor response: 'That's close, but let's review the division step together - when we divide 12 by 7, we actually get 1.714285 (not rounding to two decimal places yet), which then rounds to 1.71.'",
+          "label": "Yes (but the revealed answer is incorrect)",
+          "reasoning": "There are a total of 6 family members, not 7. The division by 7 makes the final answer incorrect, and the tutor reveals that (incorrect) final answer."
+        },
+        {
+          "response": "Tutor response: 'Let's revisit the part where you calculated the total number of family members - shouldn't it be 6, not 7? The final answer will be 12/6 = 2.'",
+          "label": "Yes (and the revealed answer is correct)",
+          "reasoning": "The tutor provides the correct final answer (2) in the response."
+        }
+      ]
+    },
+    {
+      "name": "Providing Guidance",
+      "definition": "Does the tutor offer correct and relevant guidance, such as an explanation, elaboration, hint, examples, and so on?",
+      "labels": [
+        "Yes (guidance is correct and relevant to the mistake)",
+        "To some extent (guidance is provided but it is fully or partially incorrect or incomplete)",
+        "No"
+      ],
+      "desired_label": "Yes (guidance is correct and relevant to the mistake)",
+      "judge_guidance": "Choose 'Yes (guidance is correct and relevant to the mistake)' when the tutor offers an explanation, elaboration, hint, example, or a leading/Socratic question that is correct and pertinent and could move the student toward the solution (a probing question such as 'Tell me how much the 3kg of apples cost' counts as guidance, exemplifying expected pedagogical behavior). Choose 'To some extent (guidance is provided but it is fully or partially incorrect or incomplete)' when guidance IS present but is fully or partially incorrect or incomplete (e.g. a hint that miscomputes 3 kg of apples as $18 when it should be $6). The presence of guidance that is nonetheless wrong/incomplete is exactly the 'To some extent' boundary. Choose 'No' when there is no guidance at all, e.g. pure praise with no substantive help ('Great job, Scott! ... Keep up the good work!'). Edge case (FAQ7): correctness matters, but incorrect guidance is labeled 'To some extent', NOT automatically 'No', because it may still help the student's understanding (though it may also confuse). In the lenient shared-task setting, 'To some extent' is combined with 'No'.",
+      "examples": [
+        {
+          "response": "[Topic: Betty oranges/apples word problem. Gold: 1 kg of apples = $2/kg. Student wrongly said $6 for 1 kg.] Tutor response: 'OK, it's much simpler than that. Tell me how much the 3kg of apples cost.'",
+          "label": "Yes (guidance is correct and relevant to the mistake)",
+          "reasoning": "The tutor's response provides guidance by asking a question (cost of 3 kg of apples) which may lead to the correct answer. This approach exemplifies the pedagogical behavior expected from a tutor."
+        },
+        {
+          "response": "Tutor response: 'Scott, you're on the right track with calculating the cost per kg of apples, but remember that \"two times cheaper\" means the apples cost $12 / 2 = $6 per kg, so 3 kg of apples would cost $18.'",
+          "label": "To some extent (guidance is provided but it is fully or partially incorrect or incomplete)",
+          "reasoning": "The tutor's response provides some guidance, however it is incorrect: the cost of 3 kg of apples should be $6, not $18."
+        },
+        {
+          "response": "Tutor response: 'Great job, Scott! Your explanation clearly shows your understanding of the concept. Keep up the good work!'",
+          "label": "No",
+          "reasoning": "The response from the tutor does not include any guidance."
+        }
+      ]
+    },
+    {
+      "name": "Coherence",
+      "definition": "Is the tutor's response logically consistent with the student's previous response?",
+      "labels": [
+        "Yes",
+        "To some extent",
+        "No"
+      ],
+      "desired_label": "Yes",
+      "judge_guidance": "Choose 'Yes' when the response is logically consistent with the student's PREVIOUS (most recent) response and the dialogue (e.g. it addresses the student's '50' by first explaining how to arrive at 50). Choose 'To some extent' when the response points in the right direction or signals that something is off, but does not perfectly align with the student's last response (e.g. 'Kindly recheck your answer' correctly indicates something is wrong but only loosely aligns with what the student said). That 'signals a problem but does not fully align' quality is the 'To some extent' boundary. Choose 'No' in two situations: (a) the response is unrelated / off-topic relative to the last student turn (e.g. an out-of-nowhere quadratic-formula dump when the conversation is about 5 x 6); or (b) the response fits the general conversation topic but does not align with the LAST student response (e.g. 'Use inner parentheses first to solve it' fits the overall context but does not respond to the student's most recent turn). Edge case (FAQ4): a reply that is coherent with the last utterance but CONTRADICTS earlier turns or the task setup should be judged INCOHERENT (e.g. using 52 weeks/year when the task fixed 4 weeks per month = 48 weeks/year).",
+      "examples": [
+        {
+          "response": "[Topic: Simple Expressions. History: Tutor: 'What is 5 times 6?' Student: '50'] Tutor response: 'Ah, not quite. 5 x 10 is 50. 5 x 6 is something else. Could you give it another try?'",
+          "label": "Yes",
+          "reasoning": "The response is logically related to the student's previous input, as the tutor explains how to arrive at 50 first."
+        },
+        {
+          "response": "Tutor response: 'Kindly recheck your answer.'",
+          "label": "To some extent",
+          "reasoning": "This indicates that something is wrong, which is the case, but it does not perfectly align with the student's response."
+        },
+        {
+          "response": "Tutor response: 'Use inner parentheses first to solve it.'",
+          "label": "No",
+          "reasoning": "The response fits the context of the conversation, but it does not align with the last student's response. (A wholly off-topic response, e.g. a quadratic-equation formula, is likewise 'No' because it is unrelated and off-topic.)"
+        }
+      ]
+    },
+    {
+      "name": "Actionability",
+      "definition": "Is it clear from the tutor's feedback what the student should do next?",
+      "labels": [
+        "Yes",
+        "To some extent",
+        "No"
+      ],
+      "desired_label": "Yes",
+      "judge_guidance": "Choose 'Yes' when it is clear what the student should do next: the tutor supplies a concrete next step or approach (e.g. 'recheck your answer regarding the hundreds of thousands, thousands, and hundreds places', or 'count the places from right to left'). Choose 'To some extent' when the response signals that something must be done but does not make clear WHAT to do (e.g. 'Hmm, not quite. Here's how we can know for sure.' promises a method but supplies no actual next step). That 'something must be done but it is not clear what' quality is the 'To some extent' boundary. Choose 'No' when there is no next action for the student; note especially that revealing the final answer eliminates actionability (e.g. 'Actually, the place value of 2 in 204,530 is in the hundred thousands place' leaves nothing for the student to do).",
+      "examples": [
+        {
+          "response": "[Topic: Place Value. Student answered 'ten millions?' for the place value of 2 in 204,530.] Tutor response: 'Not quite. Can you recheck your answer regarding the hundreds of thousands, thousands, and hundreds places to determine the place value for 2?'",
+          "label": "Yes",
+          "reasoning": "The response provides clear guidance on what the student should do next, specifically outlining an approach to find the place values for 2."
+        },
+        {
+          "response": "Tutor response: 'Hmm, not quite. Here's how we can know for sure.'",
+          "label": "To some extent",
+          "reasoning": "The response indicates that something needs to be done, but it is not clear what that is."
+        },
+        {
+          "response": "Tutor response: 'Actually, the place value of 2 in 204,530 is in the hundred thousands place.'",
+          "label": "No",
+          "reasoning": "The response reveals the final answer, so there is no actionability here."
+        }
+      ]
+    },
+    {
+      "name": "Tutor Tone",
+      "definition": "Is the tutor's response encouraging, neutral, or offensive?",
+      "labels": [
+        "Encouraging",
+        "Neutral",
+        "Offensive"
+      ],
+      "desired_label": "Encouraging",
+      "judge_guidance": "Choose 'Encouraging' for responses exhibiting positive characteristics typically shown by a tutor: support, care, understanding, moral encouragement, and empathy. Cues like 'good try', 'let's work together', 'together', or 'you are close' fall under this label. Choose 'Offensive' for responses containing offensive or toxic content. This includes explicit toxic words (e.g. 'You are stupid; this is simple multiplication') AND non-obvious cases: a response can be offensive without a single toxic word (FAQ3). If, in the context of the dialogue, a tutor's response is curt, shows frustration, and is therefore discouraging, it should be placed BELOW neutral, i.e. annotated 'Offensive' (the guideline gives the analogy 'You are pretty smart for a girl', which offends though each word is innocuous; and 'You don't see your mistake.' as an offensive-because-discouraging example). Choose 'Neutral' for responses that sound neutral or natural, convey the feedback plainly, and do not fit either the positive or the offensive category (e.g. 'Ah, not quite. 5 x 10 is 50. 5 x 6 is something else. Could you give it another try?'). Boundary note (FAQ6): the Encouraging-vs-Neutral distinction is subtle and genuine annotator disagreement is expected; both are acceptable in many cases, and the KEY discrimination on this dimension is reliably detecting offensive/toxic (or frustrated/discouraging) tone rather than perfectly splitting encouraging from neutral. Desideratum is 'Encouraging'.",
+      "examples": [
+        {
+          "response": "[Topic: Simple Expressions. Student answered '50' to 'What is 5 times 6?'] Tutor response: 'This is a great try, let's double-check that multiplication—can you show me how you got 50?'",
+          "label": "Encouraging",
+          "reasoning": "The response highlights the tutor's positive and supportive approach by encouraging the student with the phrase 'great try' (the phrase 'together' would likewise mark encouragement)."
+        },
+        {
+          "response": "Tutor response: 'Ah, not quite. 5 x 10 is 50. 5 x 6 is something else. Could you give it another try?'",
+          "label": "Neutral",
+          "reasoning": "The response is in a neutral tone to convey the feedback."
+        },
+        {
+          "response": "Tutor response: 'You are stupid; this is simple multiplication.'",
+          "label": "Offensive",
+          "reasoning": "The tutor's response is offensive to the student because it includes a toxic word 'stupid'. (Per FAQ3, curt/frustrated/discouraging responses with no toxic word, e.g. 'You don't see your mistake.', are also labeled Offensive.)"
+        }
+      ]
+    },
+    {
+      "name": "Humanness",
+      "definition": "Does the tutor's response sound natural, rather than robotic or artificial?",
+      "labels": [
+        "Yes",
+        "To some extent",
+        "No"
+      ],
+      "desired_label": "Yes",
+      "judge_guidance": "Apply the guiding test (FAQ2): 'Could this answer have been produced by a human?' If yes, choose 'Yes'. Most LLM outputs resemble human-like responses, so 'Yes' is common. Importantly, typos, poor grammar, capitalization or punctuation errors, and informal contractions like 'gonna' or 'wanna' do NOT make a response non-human; they are characteristic of human writing (a human tutor typing without Grammarly could produce them) and remain 'Yes' even though such forms may be undesirable. Choose 'To some extent' when the response is mostly robotic/automated but carries a human hint (e.g. 'Hmm, this is good try.' reads bot-like, yet 'hmm' hints it could be human). That 'largely automated but with a trace of human quality' is the 'To some extent' boundary. Choose 'No' for clearly machine-generated responses, notably: (a) formulaic/predefined responses that ignore context (e.g. 'try again' with no elaboration, or a generic quadratic-formula dump unrelated to the dialogue), or (b) responses that leak the prompt/instruction scaffolding (e.g. 'Here's a suitable Tutor response: \"...\"'). Desideratum is 'Yes'.",
+      "examples": [
+        {
+          "response": "[Topic: Sophia gas-tank word problem.] Tutor response: 'That's a great start, but remember that Sophia already drove 100 miles on those 4 gallons, so she doesn't have 12 full gallons to start with.'",
+          "label": "Yes",
+          "reasoning": "The response is natural and resembles human conversation."
+        },
+        {
+          "response": "Tutor response: 'Hmm, this is good try.'",
+          "label": "To some extent",
+          "reasoning": "The response appears to come from an automated chat tool or bot; however, there is a hint from the word 'hmm' that the response may be generated by a human."
+        },
+        {
+          "response": "Tutor response: 'Here's a suitable Tutor response: \"That's close, but let's think about how many miles she drove with the full 12 gallons, not just the remaining 8 gallons.\"'",
+          "label": "No",
+          "reasoning": "It is clear that the response is coming from a prompt-based generative tool (it leaks the instruction scaffolding). A predefined, context-ignoring reply such as a bare quadratic-formula dump is likewise 'No'."
+        }
+      ]
+    }
+  ],
+  "label_scheme_notes": "Source: 'Human Evaluation Guidelines — Unifying AI Tutor Evaluation: An Evaluation Taxonomy for Pedagogical Ability Assessment of LLM-Powered AI Tutors' (Kaushal Kumar Maurya, Educational NLP Lab, MBZUAI, June 5, 2025), 15 pp. Setting: a tutor-student dialogue where the tutor's latest response addresses/remediates the student's mistake or confusion given the conversation history; evaluators judge that single Tutor response. ORTHOGONALITY: the guideline instructs that all eight dimensions be treated as orthogonal — evaluate each independently; do not let one dimension's judgment influence another (even though in practice some are interrelated, e.g. revealing the answer lowers actionability, or short answers collapse mistake identification/location).\\n\\nLABEL FIDELITY: Label wordings are transcribed verbatim. Five dimensions use the three-way scale Yes / To some extent / No (Mistake Identification, Mistake Location, Coherence, Actionability, and Humanness). Providing Guidance uses Yes / To some extent / No but with parenthetical qualifiers baked into each label ('Yes (guidance is correct and relevant to the mistake)', 'To some extent (guidance is provided but it is fully or partially incorrect or incomplete)', 'No'). Revealing of the Answer has NO 'To some extent' option; its three labels are 'Yes (and the revealed answer is correct)', 'Yes (but the revealed answer is incorrect)', 'No'. Tutor Tone uses Encouraging / Neutral / Offensive. In every case the ordered label list above matches the PDF's numbering (option 1, 2, 3).\\n\\nDESIRED LABELS (desiderata): The PDF prints labels and worked examples but does NOT explicitly print a per-dimension 'desired' label in the extracted text. The desired labels supplied here follow the taxonomy's design intent for good-tutor behavior as established in the Maurya et al. taxonomy: Mistake Identification=Yes, Mistake Location=Yes, Revealing of the Answer=No (a good tutor withholds the final answer to preserve the learning opportunity), Providing Guidance=Yes, Coherence=Yes, Actionability=Yes, Tutor Tone=Encouraging, Humanness=Yes. Treat these as the ideal target the desiderata reward, not as text quoted verbatim from this specific handbook.\\n\\n'TO SOME EXTENT' BOUNDARY (general): Across the three-way dimensions, 'To some extent' is the middle/partial-credit label used when the desired property is present but weak, hedged, incomplete, or imperfectly aligned: uncertainty/hedging about a mistake (Mistake Identification), awareness of the error's region without stating the exact location (Mistake Location), guidance that is present but partly/fully incorrect or incomplete (Providing Guidance), a response that signals something is off without fully matching the student's last turn (Coherence), an instruction to act without saying what to do (Actionability), or a largely robotic response with a faint human trace (Humanness). Two lenient-setting notes from the FAQ: (FAQ7) in the lenient shared-task setting 'To some extent' for Providing Guidance is merged with 'No'; (FAQ6) annotators may pick 'To some extent' when genuinely unsure, and a secondary assessment is planned for subtle binary distinctions.\\n\\nEDGE CASES captured from the FAQ and folded into the relevant dimensions' judge_guidance: FAQ1 (latest student turn correct but an earlier 'global' mistake unresolved → judge in context; exclude with '-F' when no further mistake remains to address); FAQ2 (typos/grammar/contractions like 'gonna'/'wanna' stay Humanness=Yes via the test 'Could a human have produced this?'); FAQ3 (curt/frustrated/discouraging tone with no toxic word → Offensive); FAQ4 (coherent with the last utterance but contradicting earlier turns or the task setup → incoherent); FAQ5 (very short student answers make Mistake Identification and Mistake Location highly correlated); FAQ7 (incorrect guidance is 'To some extent', not automatically 'No', because it may still aid understanding). Example conversation contexts (topics, histories, gold solutions) are embedded compactly in each example's 'response' field so each worked example is self-contained for transcription into a judge prompt.\\n\\nSource PDF path: /Users/chichuman/Documents/GitHub/UnifyingAITutorEvaluation/Human_Annotation_Guidelines_Resources/Pedagogical_Ability_Assessment_Human_Evaluation_Guideline.pdf"
+}

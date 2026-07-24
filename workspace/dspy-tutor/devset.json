@@ -1,0 +1,421 @@
+[
+  {
+    "id": "2-1",
+    "topic": "Time shifting: delay vs advance direction of x(t-T)",
+    "source_pages": [
+      "page-071",
+      "page-072",
+      "page-073"
+    ],
+    "conversation_history": "Tutor: Here's a signal x(t) that is a rectangular pulse equal to 1 for 0 ≤ t ≤ 1 and zero everywhere else. I'd like you to sketch x(t − 2). Over what interval of t is the shifted pulse nonzero? \n Student: Since we're subtracting 2 from t, I'd slide the whole pulse 2 seconds to the left, so the pulse now sits from t = −2 to t = −1. \n Tutor: Let's double-check the direction. In x(t − T), what does the sign of T tell us about delay versus advance? \n Student: I think the minus sign in x(t − 2) means the event happens earlier, so subtracting shifts the pulse toward negative time. So x(t − 2) is the pulse advanced to −2 ≤ t ≤ −1.",
+    "ground_truth_solution": "In x(t − T), a positive T is a delay, which shifts the signal to the RIGHT; a negative T is an advance (left shift). Here T = +2, so x(t − 2) is x(t) delayed by 2 seconds and moves to the right. Check with the support condition: x(t − 2) is nonzero exactly when its argument satisfies 0 ≤ t − 2 ≤ 1, i.e. 2 ≤ t ≤ 3. So the pulse ends up on the interval [2, 3], not [−2, −1]. The left-shifted version −2 ≤ t ≤ −1 would instead be x(t + 2), the advance.",
+    "student_mistake": "The student shifts x(t) to the LEFT (advance) for x(t−2), reversing the rule that x(t−T) with positive T is a delay (right shift)."
+  },
+  {
+    "id": "2-2",
+    "topic": "Time scaling: x(at) with a>1 is compression, not expansion",
+    "source_pages": [
+      "page-072",
+      "page-073",
+      "page-074"
+    ],
+    "conversation_history": "Tutor: Consider a triangular pulse x(t) that is nonzero only on the interval −1 ≤ t ≤ 1. Describe x(2t): over what interval of t is it nonzero, and is it wider or narrower than x(t)? \n Student: Multiplying t by 2 scales the signal up, so x(2t) should be twice as wide — it stretches out to −2 ≤ t ≤ 2. \n Tutor: Let's test that with the endpoints. x(t) is nonzero when its argument lies between −1 and 1. For x(2t), what must the argument 2t satisfy? \n Student: Well, x(2t) is nonzero when 2t is between −1 and 1... but I still feel like doubling the input makes the picture bigger, so it expands to −2 ≤ t ≤ 2 and its duration doubles.",
+    "ground_truth_solution": "x(2t) is nonzero exactly when its argument satisfies −1 ≤ 2t ≤ 1, i.e. −0.5 ≤ t ≤ 0.5. So the pulse is COMPRESSED by a factor of 2 (narrower, duration halved from 2 s to 1 s), not expanded. The rule: to time-scale by a factor a we replace t with at; if a > 1 the result x(at) is a compression, and if a < 1 it is an expansion. The expanded, twice-as-wide version over −2 ≤ t ≤ 2 would be x(t/2). The origin t = 0 is the anchor point that stays fixed under scaling, since x(a·0) = x(0).",
+    "student_mistake": "The student treats x(2t) as an expansion twice as wide, when multiplying the argument by a factor a>1 compresses the signal to half its width."
+  },
+  {
+    "id": "2-3",
+    "topic": "Combined operations: reading the true shift in x(2t-4) by factoring to x(2(t-2))",
+    "source_pages": [
+      "page-077",
+      "page-078"
+    ],
+    "conversation_history": "Tutor: Given the original signal x(t), let's find the time shift hidden inside x(2t − 4). By how many seconds, and in which direction, is x(t) shifted? \n Student: The −4 tells me it's delayed by 4 seconds, and separately I compress it by 2. So the net shift is 4 seconds to the right. \n Tutor: Careful — you can't read the shift directly off the −4 while the argument is still scaled. Can you factor the argument to isolate the shift? \n Student: Okay, 2t − 4 = 2·t − 4, but I don't see how factoring changes the delay. It's basically t − 4 with a 2 out front, so the shift is still 4 seconds to the right.",
+    "ground_truth_solution": "Factor the argument: x(2t − 4) = x(2(t − 2)). Written this way, the signal is x(t) compressed by a factor of 2 and delayed (shifted right) by 2 seconds — not 4. Equivalently, using the two-step recipe for x(at − b): either shift x(t) by b = 4 first and then scale by a = 2, OR scale by a = 2 first and then shift by b/a = 4/2 = 2. The bare −b can be read as a b-second shift only in the pure form x(t − b), i.e. when a = 1. Here a = 2, so the actual shift is b/a = 2 seconds to the right.",
+    "student_mistake": "The student reads the shift as 4 seconds straight from x(2t−4) instead of factoring to x(2(t−2)), so the delay is wrong (4 instead of the true 2)."
+  },
+  {
+    "id": "2-4",
+    "topic": "Even/odd decomposition: even component is (x(t)+x(-t))/2, not the t>0 half",
+    "source_pages": [
+      "page-092",
+      "page-093",
+      "page-094"
+    ],
+    "conversation_history": "Tutor: Take x(t) = e^{−t} u(t), the decaying exponential that is zero for t < 0. Find its even component x_e(t). \n Student: The even part is the piece of the signal on the right side, for t > 0. So x_e(t) = e^{−t} for t ≥ 0, and it's just zero on the left. \n Tutor: Remember the even component must be symmetric about the vertical axis. Does e^{−t} for t ≥ 0 and zero for t < 0 satisfy x_e(t) = x_e(−t)? \n Student: I think so — the signal only exists for t ≥ 0 anyway, so its even part is just that same right-hand piece. So x_e(t) = e^{−t} u(t) itself.",
+    "ground_truth_solution": "The even component is defined for all t as x_e(t) = ½[x(t) + x(−t)]. With x(t) = e^{−t} u(t), the reflection is x(−t) = e^{t} u(−t), so x_e(t) = ½[e^{−t} u(t) + e^{t} u(−t)]. This is nonzero on BOTH sides: it equals ½e^{−t} for t > 0 and ½e^{t} for t < 0, and it is symmetric because x_e(−t) = x_e(t). The student's answer fails on two counts: e^{−t} u(t) is not symmetric (it is zero for t<0 but positive for t>0), and even on the right side the correct value is ½e^{−t}, not e^{−t}. For completeness the odd component is x_o(t) = ½[e^{−t} u(t) − e^{t} u(−t)], and x_e(t) + x_o(t) = x(t).",
+    "student_mistake": "The student takes the even component to be the t>0 half of x(t) rather than computing x_e(t) = (x(t)+x(−t))/2 over all t."
+  },
+  {
+    "id": "3-1",
+    "topic": "Elementary signal models: unit step, unit impulse, and exponentials",
+    "source_pages": [
+      "page-086",
+      "page-087"
+    ],
+    "conversation_history": "Tutor: We just defined the Dirac unit impulse δ(t). Dirac gave it in two parts: δ(t) = 0 for every t ≠ 0, and the integral of δ(t) over all t equals 1. Given only that, what is the value of δ(0)? \n Student: Since the whole thing has to integrate to 1 and it's nonzero only at t = 0, δ(0) must be 1 — the impulse has height 1 right at the origin. \n Tutor: Let's test that. Suppose δ(t) really were just a spike of height 1 sitting at the single point t = 0 and zero everywhere else. What would its area — the integral — come out to? \n Student: A single point of height 1 still has area 1, that's exactly why we call it the \"unit\" impulse. So δ(0) = 1, and the unit area and the unit height are really just the same statement.",
+    "ground_truth_solution": "By the Dirac definition (Eq. 1.9), δ(t) = 0 for all t ≠ 0 and ∫δ(t) dt = 1. Visualize δ(t) as the limit of a rectangular pulse of width ε → 0 and height 1/ε → ∞ whose area is held at 1. So the height is NOT 1 — it grows without bound. A single point of finite height 1 has zero area (the integral of a function that is nonzero at only one isolated point is 0), so it could never integrate to 1. Hence δ(0) is not equal to 1; it is undefined/unbounded at t = 0. The word \"unit\" refers to the AREA (strength) being 1, not the height. Height and area are distinct: kδ(t) has area k but the same unbounded height.",
+    "student_mistake": "The student confuses the impulse's unit AREA with its value/height, asserting δ(0) = 1, when in fact δ(t) is undefined (unbounded) at t = 0 and a single point of finite height has zero area."
+  },
+  {
+    "id": "3-2",
+    "topic": "Elementary signal models: unit step, unit impulse, and exponentials",
+    "source_pages": [
+      "page-087",
+      "page-088"
+    ],
+    "conversation_history": "Tutor: Use the sampling (sifting) property to evaluate the integral from 0 to ∞ of x(t)δ(t + 2) dt, where x(t) = t² + 1. \n Student: The sifting property picks out the value of x at the impulse location. δ(t + 2) is located at t = −2, so the integral is x(−2) = (−2)² + 1 = 5. \n Tutor: Good — you located the impulse correctly at t = −2. Now look carefully at the limits of integration, from 0 to ∞. Where does that put the impulse relative to the interval? \n Student: The limits don't really matter for sifting — the property always returns the value of the function at the impulse point. So the answer is still x(−2) = 5.",
+    "ground_truth_solution": "The sampling/sifting property ∫ φ(t)δ(t − T) dt = φ(T) (Eq. 1.11) holds only when the impulse location t = T lies WITHIN the limits of integration. Here δ(t + 2) = δ(t − (−2)) is located at t = −2, which is outside the interval [0, ∞). On the entire interval 0 ≤ t < ∞ the integrand x(t)δ(t + 2) is identically zero, because δ(t + 2) is zero everywhere except at t = −2, and that point is excluded by the limits. Therefore the integral from 0 to ∞ of x(t)δ(t + 2) dt = 0. The value x(−2) = 5 would be the answer only if the limits enclosed t = −2 (for example, from −∞ to ∞).",
+    "student_mistake": "The student applies the sifting property without checking that the impulse location t = −2 lies inside the integration limits [0, ∞); because it does not, the integral is 0, not x(−2) = 5."
+  },
+  {
+    "id": "3-3",
+    "topic": "Elementary signal models: unit step, unit impulse, and exponentials",
+    "source_pages": [
+      "page-087",
+      "page-089"
+    ],
+    "conversation_history": "Tutor: Simplify the product (t² + 1)δ(t − 2) using the multiplication property of the impulse. \n Student: I don't think it simplifies — δ isn't an ordinary function, so I'll just leave it as (t² + 1)δ(t − 2). \n Tutor: Actually the multiplication property φ(t)δ(t − T) = φ(T)δ(t − T) does let us simplify. What does it tell you to do with the factor (t² + 1)? \n Student: Oh, I just distribute it over the impulse: (t² + 1)δ(t − 2) = t²δ(t − 2) + δ(t − 2). I keep the t² sitting out front — the t is still in there.",
+    "ground_truth_solution": "The multiplication property (Eq. 1.10) states φ(t)δ(t − T) = φ(T)δ(t − T): the impulse samples the multiplying function at its location, so the coefficient becomes the CONSTANT φ(T), never a function of t. With φ(t) = t² + 1 and T = 2, φ(2) = 2² + 1 = 5, so (t² + 1)δ(t − 2) = 5δ(t − 2) — an impulse at t = 2 with strength 5. Keeping t² in the coefficient is wrong because δ(t − 2) is zero for every t except t = 2, and at t = 2 the factor t² + 1 equals exactly 5; leaving it as t² would misrepresent the strength for all other implied values of t.",
+    "student_mistake": "The student fails to evaluate the multiplying function at the impulse location, leaving a t-dependent coefficient (t²δ(t − 2) + δ(t − 2)) instead of replacing φ(t) by the constant φ(2) = 5 to get 5δ(t − 2)."
+  },
+  {
+    "id": "3-4",
+    "topic": "Elementary signal models: unit step, unit impulse, and exponentials",
+    "source_pages": [
+      "page-245",
+      "page-246"
+    ],
+    "conversation_history": "Tutor: We just introduced the discrete-time unit impulse δ[n]. How would you describe its value at n = 0? \n Student: Same as the continuous impulse — δ[n] shoots up to infinity at n = 0 but has unit area, so it's an infinitely tall spike with total area 1. \n Tutor: Compare that with the definition we wrote down: δ[n] = 1 for n = 0 and δ[n] = 0 for n ≠ 0. Does that match \"infinite height, unit area\"? \n Student: I think that definition is just shorthand — like δ(t), the real δ[n] has to be an unbounded spike whose area integrates to 1; the \"1\" is only labeling its area, not its actual height.",
+    "ground_truth_solution": "The discrete-time impulse (the Kronecker delta) is defined by δ[n] = 1 for n = 0 and δ[n] = 0 for n ≠ 0. Unlike its continuous-time counterpart δ(t) — a generalized function requiring the limit of a tall, narrow, unit-area pulse and undefined at t = 0 — δ[n] is an ordinary, simple sequence with an actual finite value of exactly 1 at n = 0. There is no \"infinite height\" and no \"area\": discrete-time signals are summed, not integrated. The sum over all n of δ[n] equals 1 only because its single nonzero sample equals 1. The \"1\" is literally the sample value at n = 0, so δ[0] = 1 in the plain, ordinary sense.",
+    "student_mistake": "The student treats the discrete impulse δ[n] as if it were the Dirac delta with infinite height and unit area, when δ[n] is the Kronecker delta that simply and literally equals 1 at n = 0."
+  },
+  {
+    "id": "1-1",
+    "topic": "Signal size: energy and power",
+    "source_pages": [
+      "page-065",
+      "page-067"
+    ],
+    "conversation_history": "Tutor: We want the energy of the signal x(t) that equals +2 for 0 ≤ t < 1 and −2 for 1 ≤ t < 2, and is 0 everywhere else. Go ahead and set up the calculation. \n Student: Energy is the area under the signal, so I integrate x(t): ∫_0^1 2 dt + ∫_1^2 (−2) dt = 2 − 2 = 0. So the energy is 0. \n Tutor: Interesting result. Can you write down the exact definition of signal energy you're applying here? \n Student: Sure: E_x = ∫ x(t) dt over all time. The positive block and the negative block have equal area, so they cancel and the signal has essentially zero energy.",
+    "ground_truth_solution": "Signal energy is defined as E_x = ∫_{-∞}^{∞} |x(t)|^2 dt (Eq. 1.1), not the area under x(t). The plain area under x(t) is a defective size measure precisely because positive and negative areas can cancel; squaring the magnitude fixes this because |x(t)|^2 is always nonnegative. Here |x(t)|^2 = 4 on 0 ≤ t < 1 and |x(t)|^2 = 4 on 1 ≤ t < 2, so E_x = ∫_0^1 4 dt + ∫_1^2 4 dt = 4 + 4 = 8. The energy is 8 (in V^2·s if x is a voltage), not 0.",
+    "student_mistake": "The student integrates x(t) itself (its net signed area) instead of |x(t)|^2, so the equal positive and negative areas cancel and the energy is wrongly reported as 0."
+  },
+  {
+    "id": "1-2",
+    "topic": "Signal size: energy and power",
+    "source_pages": [
+      "page-065"
+    ],
+    "conversation_history": "Tutor: Let's classify x(t) = t, the ramp that runs for all time. Would you call it an energy signal or a power signal? \n Student: The energy ∫_{-∞}^{∞} t^2 dt blows up to infinity, so it can't be an energy signal. \n Tutor: Right that the energy is infinite. So what do you conclude about how to describe it? \n Student: Since every signal is either an energy signal or a power signal, and this one isn't an energy signal, it must be a power signal — so its power is finite.",
+    "ground_truth_solution": "A signal is NOT required to be either an energy signal or a power signal — it can be neither. For the ramp x(t) = t: the energy ∫_{-∞}^{∞} t^2 dt = ∞, and the power is P_x = lim_{T→∞} (1/T) ∫_{-T/2}^{T/2} t^2 dt = lim_{T→∞} (1/T)(T^3/12) = lim_{T→∞} T^2/12 = ∞ as well. Because the ramp grows without bound as |t| → ∞, neither the energy nor the power exists (both are infinite). The textbook states this explicitly for x(t) = t, so the ramp is neither an energy nor a power signal.",
+    "student_mistake": "The student assumes every signal must be either an energy or a power signal and therefore declares the ramp a power signal, not recognizing that its power is also infinite so it is neither."
+  },
+  {
+    "id": "1-3",
+    "topic": "Signal size: energy and power",
+    "source_pages": [
+      "page-066",
+      "page-067"
+    ],
+    "conversation_history": "Tutor: This signal is periodic with period T0 = 4. Within each period it equals 3 for −1 ≤ t < 1 and 0 elsewhere in the period. Find its power. \n Student: For a periodic signal I average |x(t)|^2 over one period. Here |x(t)|^2 = 9 on the interval −1 to 1, so ∫_{-1}^{1} 9 dt = 18. \n Tutor: Good — that's the integral of |x(t)|^2 over one period. Now finish computing the power. \n Student: That's already the answer: P_x = 18. Averaging over one period just means integrating over one period, so the power is 18.",
+    "ground_truth_solution": "For a periodic signal the power is the time-average (mean-square value) of |x(t)|^2, which equals the integral of |x(t)|^2 over one period DIVIDED by the period: P_x = (1/T0) ∫_{one period} |x(t)|^2 dt. Here ∫_{-1}^{1} 9 dt = 18 is the energy contained in one period; averaging requires dividing by T0 = 4, so P_x = 18/4 = 4.5. The number 18 is energy-per-period, not power. The rms value is √4.5 ≈ 2.12.",
+    "student_mistake": "The student computes the energy in one period (∫ |x(t)|^2 dt = 18) but forgets to divide by the period T0 = 4, reporting energy-per-period as if it were the average power."
+  },
+  {
+    "id": "1-4",
+    "topic": "Signal size: energy and power",
+    "source_pages": [
+      "page-065",
+      "page-066",
+      "page-068"
+    ],
+    "conversation_history": "Tutor: Consider x(t) = 4 cos(3t), which continues for all time. Is it better described by energy or by power, and what is the value? \n Student: Its period is T0 = 2π/3. Integrating |x(t)|^2 over one period gives ∫_0^{T0} 16 cos^2(3t) dt = 16·(T0/2) = 16π/3, a finite number. \n Tutor: You've integrated |x(t)|^2 over one period correctly. But look again at what interval the energy definition integrates over. \n Student: The energy is the integral of |x(t)|^2, and I got the finite value 16π/3 for that integral over the period, so the total energy is finite — it's an energy signal with E_x = 16π/3.",
+    "ground_truth_solution": "The energy E_x = ∫_{-∞}^{∞} |x(t)|^2 dt integrates over ALL time, not one period. A nonzero periodic signal repeats forever, so |x(t)|^2 contributes the same positive amount in every period and the integral over (−∞, ∞) diverges: the energy is infinite. Therefore x(t) = 4 cos(3t) is a power signal, not an energy signal. Its power is the time-average of |x(t)|^2, obtained by averaging over one period: P_x = (1/T0) ∫_0^{T0} 16 cos^2(3t) dt = (1/T0)(16·T0/2) = 8. Equivalently, for x(t) = C cos(ω0 t + θ), P_x = C^2/2 = 16/2 = 8, and the rms value is C/√2 = 4/√2 = 2√2 ≈ 2.83. The value 16π/3 the student found is only the energy within one period (finite), whereas the total energy is infinite.",
+    "student_mistake": "The student equates the total signal energy with the integral of |x(t)|^2 over a single period and concludes a nonzero periodic signal has finite energy, rather than recognizing the energy integral runs over all time and diverges, so the signal must be described by power."
+  },
+  {
+    "id": "4-1",
+    "topic": "System classification: linearity vs. affine (superposition test)",
+    "source_pages": [
+      "page-097",
+      "page-098"
+    ],
+    "conversation_history": "Tutor: We're classifying systems by type. Take the system y(t) = 2x(t) + 3. Is it linear? \n Student: Yes, it's linear. If I plot output versus input I get the straight line y = 2x + 3, and a straight line is the definition of a linear system. \n Tutor: A straight-line graph is suggestive, but linearity has a precise test. What must the system satisfy for arbitrary inputs and constants? \n Student: It just has to graph as a straight line, which 2x(t)+3 does — slope 2, intercept 3. So scaling and adding inputs will still land on that line, which means superposition holds and the system is linear.",
+    "ground_truth_solution": "Linearity is not \"the graph is a straight line\"; it is superposition: for x1->y1 and x2->y2, the system must give k1*x1 + k2*x2 -> k1*y1 + k2*y2 for ALL inputs and ALL constants (Eq. 1.22, p.98), which bundles additivity (Eq. 1.20, p.97) and homogeneity/scaling (Eq. 1.21, p.98).\nTest y(t)=2x(t)+3 directly. Individual responses: y1 = 2x1 + 3 and y2 = 2x2 + 3. Apply the combined input x = k1*x1 + k2*x2:\n  actual output = 2(k1*x1 + k2*x2) + 3 = 2k1*x1 + 2k2*x2 + 3.\n  superposition would require k1*y1 + k2*y2 = 2k1*x1 + 2k2*x2 + 3(k1 + k2).\nThese agree only when 3 = 3(k1 + k2), i.e. only if k1 + k2 = 1 — not for all constants, so additivity/homogeneity fail.\nQuickest check for homogeneity: scale by k=0 (zero input). A linear system in zero state must give zero output when the input is zero (p.98). Here x(t)=0 gives y(t)=3 != 0. So the system is NONLINEAR — specifically affine. A straight line that does not pass through the origin is not a linear system.",
+    "student_mistake": "The student calls y(t)=2x(t)+3 linear because its input–output graph is a straight line, never testing superposition, when in fact the constant +3 breaks both additivity and homogeneity so the system is affine, not linear.",
+    "_corrected": true
+  },
+  {
+    "id": "4-2",
+    "topic": "System classification: linear time-varying vs. nonlinear",
+    "source_pages": [
+      "page-100",
+      "page-102",
+      "page-103"
+    ],
+    "conversation_history": "Tutor: Consider the system described by dy/dt + t² y(t) = (2t + 3) x(t). Is this system linear? \n Student: No, it's nonlinear. The coefficients t² and (2t + 3) change with time, and a linear system needs constant coefficients. \n Tutor: Careful — those are two different classifications. What does linearity itself actually require? \n Student: Linearity requires fixed, time-independent coefficients. Since t² and (2t+3) vary with t, the system can't be linear, so it's nonlinear because of those time-varying terms multiplying y and x.",
+    "ground_truth_solution": "Linearity and time-invariance are separate, independent classifications. Linearity requires only superposition (additivity + homogeneity), NOT constant coefficients. This is exactly Drill 1.12 (p.100), whose system dy/dt + t²y = (2t+3)x the text identifies as LINEAR time-varying (p.103).\nProof of linearity: let x1→y1 and x2→y2 satisfy the equation:\n  dy1/dt + t²·y1 = (2t+3)·x1 and dy2/dt + t²·y2 = (2t+3)·x2.\nMultiply the first by k1, the second by k2, and add:\n  d/dt[k1·y1 + k2·y2] + t²·[k1·y1 + k2·y2] = (2t+3)·[k1·x1 + k2·x2].\nThis is the original equation with input k1·x1 + k2·x2 and output k1·y1 + k2·y2, so superposition holds → the system is LINEAR.\nWhat the time-dependent coefficients actually cost is time-invariance: per Eq. (1.25) and p.103, a differential equation of that form is linear whether the coefficients ai, bi are constants OR functions of time. Constant coefficients ⇒ linear time-invariant (LTI); coefficients that are functions of time ⇒ linear time-VARYING. Correct classification: linear, but time-varying — not nonlinear.",
+    "student_mistake": "The student concludes the system is nonlinear because its coefficients depend on t, confusing time-VARYING (not time-invariant) with NONlinear — two independent classifications."
+  },
+  {
+    "id": "4-3",
+    "topic": "System classification: causality of a time-reversal system",
+    "source_pages": [
+      "page-104",
+      "page-105",
+      "page-106"
+    ],
+    "conversation_history": "Tutor: Determine whether the time-reversal system y(t) = x(−t) is causal. \n Student: It's causal. At time t the output is x(−t), and for any positive t the argument −t is negative, i.e. in the past, so the output uses only past input. \n Tutor: Remember the definition must hold at every instant t₀: y(t₀) may depend on x(t) only for t ≤ t₀. Does that hold for all t₀? \n Student: Yes. For t = 2 the output is x(−2), which is 4 seconds earlier, definitely past — so it always looks backward. y(t) = x(−t) is causal for all t.",
+    "ground_truth_solution": "Causality (p.104) requires the output at EVERY instant t₀ to depend only on x(t) for t ≤ t₀ — past and present only, never future. Checking a single sign of t is not enough; the condition must hold for all t₀.\nFor y(t)=x(−t), evaluate at a negative instant, say t₀ = −2: the output is x(−(−2)) = x(2), i.e. the input value at t = 2, which is 4 seconds in the FUTURE relative to t₀ = −2. So the output there depends on a future input — the causality condition is violated.\nTextbook counterexample (Example 1.13a, p.106): let x(t) = δ(t − 1), which is nonzero only at t = 1. Then y(t) = x(−t) = δ(−t − 1) = δ(t + 1) (the impulse is even), which is nonzero at t = −1 — a full 2 seconds BEFORE the input is applied. The output starts before the input, so the system \"anticipates\" the input. Therefore y(t) = x(−t) is NONCAUSAL (anticipative). The student's mistake was inspecting only t > 0.",
+    "student_mistake": "The student judges y(t)=x(−t) causal by checking only positive instants (where −t is a past time) and ignores negative t, where the output at t₀ depends on the future input value x(−t₀)."
+  },
+  {
+    "id": "4-4",
+    "topic": "System classification: memory of a differentiator",
+    "source_pages": [
+      "page-104"
+    ],
+    "conversation_history": "Tutor: Is the differentiator y(t) = dx(t)/dt a memoryless (instantaneous) system? \n Student: Yes, memoryless. The formula only mentions x at time t — there's no x(t−1) or integral over the past — so the output at t needs only the input at t. \n Tutor: A memoryless system's output at t must be computable from the single value x(t) at that one instant. Can a derivative be found from one point? \n Student: Sure — dx/dt is evaluated at t, so I just plug in the value x(t) at that instant. Only the one time point t appears in the formula, so it's memoryless.",
+    "ground_truth_solution": "A system is memoryless/instantaneous (p.104) if its output at any instant t depends AT MOST on the input at that same instant t — i.e. it is computable from the single number x(t), with no past or future values used. The differentiator fails this.\nAlthough y(t) = dx(t)/dt appears to reference only time t, the slope (derivative) of x(t) cannot be determined from a single point. By the definition of the derivative (Example 1.12b, p.104):\n  y(t) = dx/dt = lim(T→0) [x(t) − x(t − T)] / T,\nwhich uses BOTH x(t) and the neighboring value x(t − T) as T → 0. Because the output at t depends on more than just x(t) at that instant, the system has memory — an infinitesimally small memory, but memory nonetheless. Hence y(t) = dx/dt is a DYNAMIC (with-memory) system, NOT memoryless.\nContrast with Example 1.12(c): y(t) = (t − 1)x(t) IS memoryless even though its coefficient (t − 1) varies with time, because it uses only the instantaneous value x(t). \"Memoryless\" is about which input TIMES are needed, not about whether the coefficient depends on t.",
+    "student_mistake": "The student calls the differentiator memoryless because its formula \"only mentions t,\" not realizing a derivative cannot be computed from the single value x(t) and therefore requires (infinitesimal) memory."
+  },
+  {
+    "id": "6-1",
+    "topic": "Graphical convolution: time-reversing the signal before shifting (flip-and-shift)",
+    "source_pages": [
+      "page-178",
+      "page-179",
+      "page-180"
+    ],
+    "conversation_history": "Tutor: We're convolving x(t) and g(t) graphically to get y(t) = ∫ x(τ)g(t − τ) dτ. Before integrating, we need g(t − τ) drawn as a function of τ. How do you build it from g(τ)? \n Student: I just slide g(τ) to the right by t seconds, and that turns it into g(t − τ). \n Tutor: Sliding is part of it, but is a plain shift enough? Track carefully what happens to the argument when you shift g(τ) by t. \n Student: If I replace τ with τ − t inside g I get g(τ − t), and since t is just a constant that's the same thing as g(t − τ). So there's no reason to flip g first — I only shift it by t and then multiply by x(τ).",
+    "ground_truth_solution": "To turn g(τ) into g(t − τ) you need TWO operations, not just a shift. First time-reverse (flip) g(τ) about the vertical axis τ = 0 to get g(−τ); call it φ(τ) = g(−τ). Then shift φ by t: φ(τ − t) = g(−(τ − t)) = g(t − τ). So g(t − τ) is the flipped-THEN-shifted version of g. The function g(τ − t) that the student wrote is g merely shifted (no flip), and in general g(τ − t) ≠ g(t − τ); they coincide only for a signal symmetric about the origin. Concretely, if g(τ) is nonzero on 0 ≤ τ ≤ 2, then g(t − τ) is nonzero on t − 2 ≤ τ ≤ t (a reflected block), whereas g(τ − t) is nonzero on t ≤ τ ≤ t + 2 (an un-reflected block) — different overlaps with x(τ). Convolution y(t) = ∫ x(τ)g(t − τ) dτ therefore requires the flip; skipping it integrates the wrong product. (Sec. 2.4-2: φ(τ) = g(−τ), then φ(τ − t) = g(t − τ).)",
+    "student_mistake": "The student claims g(τ − t) equals g(t − τ), shifting g without time-reversing it, and so omits the flip step of convolution."
+  },
+  {
+    "id": "6-2",
+    "topic": "Convolution limits for two causal signals; causality forces y(t) = 0 for t < 0",
+    "source_pages": [
+      "page-172",
+      "page-173",
+      "page-181"
+    ],
+    "conversation_history": "Tutor: Let's find y(t) = x(t) * h(t) for x(t) = e^{−t}u(t) and h(t) = e^{−2t}u(t). Both are causal, so over what range of τ is the product x(τ)h(t − τ) nonzero? \n Student: Since x(τ) = 0 for τ < 0 and h(t − τ) = 0 for τ > t, the product is nonzero only over 0 ≤ τ ≤ t, so y(t) = ∫_0^t e^{−τ}e^{−2(t−τ)} dτ = e^{−t} − e^{−2t}. \n Tutor: The integral is exactly right. Now for which values of t does that expression give the answer? \n Student: For every t. So y(t) = e^{−t} − e^{−2t} for all time. For instance at t = −2 it gives e^{2} − e^{4}, a negative number, so the system has a small response even before the input arrives.",
+    "ground_truth_solution": "For two causal signals the product x(τ)h(t − τ) is nonzero only where BOTH factors are nonzero: x(τ) = 0 for τ < 0 and h(t − τ) = 0 for τ > t, so the overlap is 0 ≤ τ ≤ t. When t < 0 this interval is empty (no τ satisfies 0 ≤ τ ≤ t), the product is zero for all τ, and y(t) = 0. Hence:\n  y(t) = ∫_0^t e^{−τ}e^{−2(t−τ)} dτ = e^{−2t}∫_0^t e^{τ} dτ = e^{−2t}(e^{t} − 1) = e^{−t} − e^{−2t},  for t ≥ 0\n  y(t) = 0,  for t < 0\nCompactly, y(t) = (e^{−t} − e^{−2t})u(t). The expression e^{−t} − e^{−2t} is valid ONLY for t ≥ 0; extending it to negative t violates causality — a causal system cannot respond before its input begins. (Eq. 2.30; Examples 2.8 and 2.10.)",
+    "student_mistake": "The student applies the t ≥ 0 result e^{−t} − e^{−2t} to negative t as well, failing to see that two causal signals do not overlap for t < 0, where y(t) must be 0."
+  },
+  {
+    "id": "6-3",
+    "topic": "Convolution integral: integrate over the dummy variable τ, with t held as a fixed parameter",
+    "source_pages": [
+      "page-172",
+      "page-178",
+      "page-181"
+    ],
+    "conversation_history": "Tutor: Continuing with the same causal pair, we have y(t) = ∫_0^t e^{−τ}e^{−2(t−τ)} dτ. Simplify the integrand first. \n Student: Combining exponents, e^{−τ}e^{−2(t−τ)} = e^{−τ−2t+2τ} = e^{τ−2t}, so y(t) = ∫_0^t e^{τ−2t} dτ. \n Tutor: Good. Now evaluate that integral. \n Student: The τ in the exponent is awkward, so I'll integrate with respect to t and hold τ fixed. The antiderivative of e^{τ−2t} is −(1/2)e^{τ−2t}, so y(t) = −(1/2)e^{τ−2t}.",
+    "ground_truth_solution": "The convolution integral is taken with respect to the dummy variable τ; t is a fixed parameter (a constant) during the integration and must NOT be the variable of integration. Because τ is integrated out, the final answer can contain only t, never τ — a leftover τ in the result is a sure sign the wrong variable was integrated. Treating e^{−2t} as constant in τ:\n  y(t) = ∫_0^t e^{τ−2t} dτ = e^{−2t}∫_0^t e^{τ} dτ = e^{−2t}[e^{τ}]_0^t = e^{−2t}(e^{t} − 1) = e^{−t} − e^{−2t},  for t ≥ 0.\nSo y(t) = (e^{−t} − e^{−2t})u(t). (Sec. 2.4: 'the integration ... is performed with respect to τ (not t)'; in graphical convolution t is just a parameter, like a constant.)",
+    "student_mistake": "The student integrates the convolution integrand with respect to t instead of the dummy variable τ, leaving τ in the final answer."
+  },
+  {
+    "id": "6-4",
+    "topic": "Convolution with a shifted impulse: x(t) * δ(t − T) = x(t − T), a shifted signal not a number",
+    "source_pages": [
+      "page-168",
+      "page-171"
+    ],
+    "conversation_history": "Tutor: A quick warm-up: using the sampling property of the impulse, what is x(t) * δ(t)? \n Student: That's just x(t) itself, since convolving with δ(t) reproduces the function. \n Tutor: Exactly. Now suppose the impulse is delayed — what is x(t) * δ(t − 2)? \n Student: By the sifting property, ∫ x(τ)δ(τ − 2) dτ = x(2), so x(t) * δ(t − 2) = x(2) — the single number you get by evaluating x at t = 2.",
+    "ground_truth_solution": "Convolution keeps t as a free parameter, so it produces a SIGNAL, not a number. By definition:\n  x(t) * δ(t − 2) = ∫_{−∞}^{∞} x(τ)δ(t − 2 − τ) dτ.\nViewed as a function of τ, the impulse δ(t − 2 − τ) is located at τ = t − 2, so the sampling property picks out x at τ = t − 2:\n  x(t) * δ(t − 2) = x(t − 2),\na copy of x(t) shifted right by 2 — a full signal, not a scalar. The student instead evaluated ∫ x(τ)δ(τ − 2) dτ = x(2), which is the plain sifting integral with NO free parameter t; that is a different operation. This matches the delayed-impulse result δ(t − T) → h(t − T), and more generally x(t) * δ(t − T) = x(t − T) (shift property, Eq. 2.28; convolution-with-impulse, Sec. 2.4-1). Only when T = 0 does it reduce to x(t) * δ(t) = x(t).",
+    "student_mistake": "The student treats x(t) * δ(t − 2) as the sifting number x(2) rather than the shifted signal x(t − 2), using the integrand δ(τ − 2) instead of the convolution integrand δ(t − 2 − τ)."
+  },
+  {
+    "id": "5-1",
+    "topic": "Zero-input response with repeated characteristic roots (continuous-time)",
+    "source_pages": [
+      "page-153",
+      "page-154",
+      "page-155",
+      "page-156"
+    ],
+    "conversation_history": "Tutor: Let's find the zero-input response y0(t) of the LTIC system (D^2 + 6D + 9)y(t) = (3D + 5)x(t), given y0(0) = 3 and ẏ0(0) = −7. Where do you start? \n Student: The zero-input response solves (D^2 + 6D + 9)y0(t) = 0, so the characteristic equation is λ^2 + 6λ + 9 = (λ + 3)^2 = 0. That gives the root λ = −3, and it repeats twice. \n Tutor: Exactly, −3 is a root of multiplicity 2. Now write the general form of y0(t) and use the initial conditions to find the constants. \n Student: Since −3 shows up twice, I just include one exponential for each occurrence: y0(t) = c1 e^{-3t} + c2 e^{-3t}.\nThen y0(0) = c1 + c2 = 3 and ẏ0(0) = −3c1 − 3c2 = −7.\nBut c1 + c2 is already 3, so −3c1 − 3c2 = −3(3) = −9, not −7. The equations are inconsistent, so I think I made an arithmetic mistake somewhere.",
+    "ground_truth_solution": "The zero-input response solves Q(D)y0(t) = 0 with Q(λ) = λ^2 + 6λ + 9 = (λ + 3)^2. The root λ = −3 has multiplicity 2, so the two characteristic modes are e^{-3t} and t·e^{-3t} (a repeated root of multiplicity r contributes e^{λt}, t·e^{λt}, …, t^{r-1} e^{λt}). Writing c1 e^{-3t} + c2 e^{-3t} is wrong because it collapses to (c1 + c2)e^{-3t}, a single free constant, whereas a second-order system needs two independent constants.\nCorrect form: y0(t) = (c1 + c2 t)e^{-3t}.\nThen ẏ0(t) = [c2 − 3c1 − 3c2 t] e^{-3t}.\nApply the initial conditions: y0(0) = c1 = 3; ẏ0(0) = c2 − 3c1 = −7 ⟹ c2 = −7 + 9 = 2.\nTherefore y0(t) = (3 + 2t)e^{-3t} for t ≥ 0. The equations were not inconsistent — the missing t·e^{-3t} mode is what supplies the second degree of freedom.",
+    "student_mistake": "For the repeated root λ = −3 (multiplicity 2) the student wrote the zero-input response as c1 e^{-3t} + c2 e^{-3t}, which collapses to a single constant and drops the required t·e^{-3t} mode, instead of (c1 + c2 t)e^{-3t}."
+  },
+  {
+    "id": "5-2",
+    "topic": "Zero-input response: constants fixed by initial conditions with the input set to zero (continuous-time)",
+    "source_pages": [
+      "page-151",
+      "page-152",
+      "page-155"
+    ],
+    "conversation_history": "Tutor: We want the zero-input response of the system (D^2 + 3D + 2)y(t) = Dx(t), with y0(0) = 0 and ẏ0(0) = −5. How should we set it up? \n Student: For the zero-input response the input is zero, so I solve (D^2 + 3D + 2)y0(t) = 0. The characteristic equation λ^2 + 3λ + 2 = (λ + 1)(λ + 2) = 0 gives roots −1 and −2, so y0(t) = c1 e^{-t} + c2 e^{-2t}. \n Tutor: That's the right form. Now, how do you determine c1 and c2? \n Student: I think I need the input for that. The right-hand side is Dx(t), so the constants c1 and c2 come from differentiating x(t) and matching it to c1 e^{-t} + c2 e^{-2t}. Since the problem never told me what x(t) is, I don't think c1 and c2 can be pinned down — the two initial conditions on their own aren't enough.",
+    "ground_truth_solution": "By definition the zero-input response is the output with the input set to zero, so the forcing term Dx(t) plays no role. Setting x(t) = 0 gives Q(D)y0(t) = (D^2 + 3D + 2)y0(t) = 0. The characteristic roots are −1 and −2, so y0(t) = c1 e^{-t} + c2 e^{-2t}, and ẏ0(t) = −c1 e^{-t} − 2c2 e^{-2t}. The constants are fixed entirely by the initial conditions, not by x(t):\ny0(0) = c1 + c2 = 0\nẏ0(0) = −c1 − 2c2 = −5\nFrom the first equation c1 = −c2; substituting gives −(−c2) − 2c2 = −c2 = −5 ⟹ c2 = 5 and c1 = −5.\nTherefore y0(t) = −5 e^{-t} + 5 e^{-2t} for t ≥ 0. The input-side polynomial P(D) = D affects only the zero-state response, never the zero-input constants.",
+    "student_mistake": "The student believes the arbitrary constants c1, c2 must be found from the forcing term Dx(t), not realizing the zero-input response is computed with the input set to zero so the constants are fixed solely by the initial conditions."
+  },
+  {
+    "id": "5-3",
+    "topic": "Zero-input response with complex-conjugate characteristic roots (continuous-time)",
+    "source_pages": [
+      "page-154",
+      "page-156"
+    ],
+    "conversation_history": "Tutor: Find the zero-input response of (D^2 + 4D + 40)y(t) = (D + 2)x(t), with y0(0) = 2 and ẏ0(0) = 16.78. Start with the characteristic roots. \n Student: Completing the square, λ^2 + 4λ + 40 = (λ + 2)^2 + 36, so the roots are −2 ± j6. That means α = −2 and β = 6. \n Tutor: Correct, a complex-conjugate pair. Write the real-form zero-input response and apply the two initial conditions. \n Student: With α = −2 and β = 6 the real form is y0(t) = c e^{-2t} cos(6t).\nApplying y0(0) = 2: c·e^0·cos(0) = c = 2, so c = 2 and y0(t) = 2 e^{-2t} cos(6t).\nThat single constant was enough, so I didn't need the ẏ0(0) = 16.78 condition.",
+    "ground_truth_solution": "For the complex-conjugate pair α ± jβ = −2 ± j6 the real-form zero-input response has TWO arbitrary constants, an amplitude c and a phase θ: y0(t) = c e^{-2t} cos(6t + θ). A second-order system requires two constants to meet two initial conditions; dropping θ leaves only c and makes ẏ0(0) unsatisfiable.\nẏ0(t) = −2c e^{-2t} cos(6t + θ) − 6c e^{-2t} sin(6t + θ).\nAt t = 0: c cos θ = 2 and −2c cos θ − 6c sin θ = 16.78 ⟹ −4 − 6c sin θ = 16.78 ⟹ c sin θ = −3.463.\nThen c^2 = (c cos θ)^2 + (c sin θ)^2 = 2^2 + (−3.463)^2 ≈ 16 ⟹ c = 4, and tan θ = (c sin θ)/(c cos θ) = −3.463/2 ⟹ θ = −π/3.\nTherefore y0(t) = 4 e^{-2t} cos(6t − π/3) for t ≥ 0.",
+    "student_mistake": "For the complex-conjugate roots −2 ± j6 the student dropped the phase θ, writing y0(t) = c e^{-2t} cos 6t with only one free constant, leaving the second initial condition ẏ0(0) unusable since a second-order system needs two constants (amplitude c and phase θ)."
+  },
+  {
+    "id": "5-4",
+    "topic": "System stability: asymptotic vs BIBO and marginal stability from root locations (continuous-time)",
+    "source_pages": [
+      "page-198",
+      "page-200",
+      "page-202",
+      "page-203"
+    ],
+    "conversation_history": "Tutor: Investigate the asymptotic and BIBO stability of the LTIC system (D + 2)(D^2 + 4)y(t) = (D^2 + D + 1)x(t), treating the equation as an internal description. \n Student: The characteristic polynomial is (λ + 2)(λ^2 + 4) = (λ + 2)(λ − j2)(λ + j2), so the characteristic roots are −2 and ±j2. \n Tutor: Good. Now classify the system's asymptotic and BIBO stability from those root locations. \n Student: None of the roots are in the right-half plane: −2 is in the left-half plane, and ±j2 sit on the imaginary axis, so their real parts are 0, which is still ≤ 0. Since every root has Re λ ≤ 0, the system is asymptotically stable, and because asymptotic stability implies BIBO stability, it's BIBO stable as well.",
+    "ground_truth_solution": "Stability is decided by the characteristic (Q) polynomial roots only; the input-side polynomial D^2 + D + 1 is irrelevant. The roots are −2, +j2, −j2. Asymptotic stability requires ALL roots to lie strictly in the left-half plane (Re λ < 0). Here −2 qualifies, but ±j2 lie ON the imaginary axis (Re λ = 0), so the system is NOT asymptotically stable — the strict inequality fails, and Re λ ≤ 0 is not the asymptotic test. With no roots in the RHP and the jω-axis roots unrepeated (simple), the system is marginally stable. A marginally stable system is BIBO-UNSTABLE: the mode cos 2t (equivalently e^{±j2t}) is not absolutely integrable, and a bounded input at ω = 2 drives the output unbounded through resonance.\nConclusion: marginally stable, but BIBO-unstable.",
+    "student_mistake": "The student treated the imaginary-axis roots ±j2 (Re λ = 0) as meeting the asymptotic-stability condition, concluding the system is asymptotically and BIBO stable, when unrepeated jω-axis roots make it only marginally stable and therefore BIBO-unstable."
+  },
+  {
+    "id": "0-1",
+    "topic": "Complex numbers: addition in polar vs. rectangular form",
+    "source_pages": [
+      "page-005",
+      "page-011",
+      "page-012"
+    ],
+    "conversation_history": "Tutor: We have two complex numbers, z1 = 3 + j4 = 5e^{j53.13°} and z2 = 4 + j3 = 5e^{j36.87°}. Find their sum z1 + z2 and give the answer in polar form. \n Student: They're both already in polar form, so can I just combine the polar parts directly instead of converting to rectangular? \n Tutor: Tell me exactly what operation you would do to the magnitudes and to the angles. \n Student: I'll add the magnitudes and add the angles, the way the polar rule works: magnitude 5 + 5 = 10 and angle 53.13° + 36.87° = 90°, so z1 + z2 = 10e^{j90°} = j10.",
+    "ground_truth_solution": "Addition (and subtraction) of complex numbers must be carried out in rectangular (Cartesian) form; the add-the-magnitudes / add-the-angles shortcut is not valid for addition. Converting to rectangular: z1 = 3 + j4 and z2 = 4 + j3, so z1 + z2 = (3 + 4) + j(4 + 3) = 7 + j7. In polar form, |7 + j7| = sqrt(7^2 + 7^2) = sqrt(98) = 7*sqrt(2) ≈ 9.90 and the angle is tan^{-1}(7/7) = 45°, giving z1 + z2 = 7 + j7 = 9.90 e^{j45°}.\nAdding the angles while MULTIPLYING (not adding) the magnitudes is the rule for MULTIPLICATION: z1 z2 = (5)(5) e^{j(53.13°+36.87°)} = 25 e^{j90°} = j25. The student's answer 10 e^{j90°} = j10 is neither the sum nor the product.",
+    "student_mistake": "The student added the two complex numbers in polar form by summing their magnitudes and summing their angles (the multiplication rule for angles) instead of first converting each number to rectangular form and adding real and imaginary parts."
+  },
+  {
+    "id": "0-2",
+    "topic": "Partial fraction expansion: repeated (multiple) factors",
+    "source_pages": [
+      "page-026",
+      "page-027",
+      "page-031"
+    ],
+    "conversation_history": "Tutor: Let's expand F(s) = 4 / [(s + 1)(s + 2)^2] into partial fractions. How many terms will the expansion have, and what denominators appear? \n Student: There are two factors in the denominator, (s + 1) and (s + 2)^2, so I'll use one term per factor: F(s) = A/(s + 1) + B/(s + 2). \n Tutor: Before solving for A and B, let's sanity-check the form. Clear the fractions and see whether two constants can reproduce the numerator 4. \n Student: Clearing gives 4 = A(s + 2)^2 + B(s + 1)(s + 2). Setting s = -1 gives A = 4, and setting s = -2 makes the B term vanish so I get 4 = 0, which is impossible — but I think I just need to plug in a different value of s to get B; the form A/(s + 1) + B/(s + 2) should still be correct.",
+    "ground_truth_solution": "A repeated denominator factor (s + a)^r contributes one term for EACH power from 1 up to r, not a single term. For (s + 2)^2 the expansion must include both B/(s + 2) and C/(s + 2)^2. The correct form is F(s) = A/(s + 1) + B/(s + 2) + C/(s + 2)^2 (the denominator is degree 3 and the numerator degree 0, so F is proper).\nSolving with the Heaviside cover-up / derivative method: A = (s + 1)F(s)|_{s=-1} = 4/(-1 + 2)^2 = 4. C = (s + 2)^2 F(s)|_{s=-2} = 4/(-2 + 1) = -4. B = d/ds[(s + 2)^2 F(s)]|_{s=-2} = d/ds[4/(s + 1)]|_{s=-2} = -4/(s + 1)^2|_{s=-2} = -4. Therefore F(s) = 4/(s + 1) - 4/(s + 2) - 4/(s + 2)^2. Check: 4(s + 2)^2 - 4(s + 1)(s + 2) - 4(s + 1) = 4, which matches the original numerator.",
+    "student_mistake": "For the repeated factor (s + 2)^2 the student wrote only a single first-power term B/(s + 2), omitting the required C/(s + 2)^2 term, so the expansion has too few unknown coefficients to match the numerator."
+  },
+  {
+    "id": "0-3",
+    "topic": "Euler's formula and the inverse Euler identities (cosine vs. sine)",
+    "source_pages": [
+      "page-007",
+      "page-020"
+    ],
+    "conversation_history": "Tutor: Using Euler's identities, write cos(5t) as a sum of complex exponentials. \n Student: Euler's formula is e^{jθ} = cos θ + j sin θ, so solving for the cosine part I get cos(5t) = (e^{j5t} - e^{-j5t})/2. \n Tutor: Let's test that. Expand (e^{j5t} - e^{-j5t})/2 back out using e^{±j5t} = cos 5t ± j sin 5t and see what you get. \n Student: Expanding: (cos 5t + j sin 5t) - (cos 5t - j sin 5t) = 2j sin 5t, and dividing by 2 gives j sin 5t. That's just sin(5t) with a constant j in front, so (e^{j5t} - e^{-j5t})/2 still gives cos(5t) once I drop the imaginary unit.",
+    "ground_truth_solution": "The inverse Euler identities (Eq. B.18) are cos ϕ = (e^{jϕ} + e^{-jϕ})/2 and sin ϕ = (e^{jϕ} - e^{-jϕ})/(2j). Cosine uses the SUM of the two exponentials divided by 2; sine uses the DIFFERENCE divided by 2j (note the j in the denominator). Hence cos(5t) = (e^{j5t} + e^{-j5t})/2.\nThe student's expression (e^{j5t} - e^{-j5t})/2 = (2j sin 5t)/2 = j sin(5t), which is purely imaginary and therefore cannot equal the real function cos(5t); the factor j is a genuine part of the value and cannot be 'dropped.' To obtain sin(5t) one must divide the difference by 2j: sin(5t) = (e^{j5t} - e^{-j5t})/(2j).",
+    "student_mistake": "The student used the sine inverse-Euler formula for cosine — writing cos(5t) = (e^{j5t} − e^{−j5t})/2, i.e. the difference of exponentials divided by 2 instead of the sum divided by 2 — which actually equals j·sin(5t), not cos(5t)."
+  },
+  {
+    "id": "0-4",
+    "topic": "Partial fraction expansion: improper rational functions (polynomial long division first)",
+    "source_pages": [
+      "page-025",
+      "page-026",
+      "page-027"
+    ],
+    "conversation_history": "Tutor: Expand F(x) = (2x^3 + 9x^2 + 11x + 2) / (x^2 + 4x + 3) into partial fractions. \n Student: The denominator factors as (x + 1)(x + 3), so I'll write F(x) = A/(x + 1) + B/(x + 3) and solve for A and B with the cover-up method. \n Tutor: Before you do that, compare the degree of the numerator with the degree of the denominator. What do you notice? \n Student: The numerator is degree 3 and the denominator is degree 2, but that's fine — partial fractions works for any ratio of polynomials, so F(x) = A/(x + 1) + B/(x + 3) is the right form and I just need to find A and B.",
+    "ground_truth_solution": "Since the numerator degree m = 3 is greater than or equal to the denominator degree n = 2, F(x) is IMPROPER and cannot be written as A/(x + 1) + B/(x + 3); a sum of such proper fractions can only represent a strictly proper function (numerator degree < 2). First perform polynomial long division: (2x^3 + 9x^2 + 11x + 2) ÷ (x^2 + 4x + 3) = 2x + 1 with remainder x - 1. Thus F(x) = 2x + 1 + (x - 1)/(x^2 + 4x + 3). Only the proper remainder is expanded into partial fractions: (x - 1)/[(x + 1)(x + 3)] = A/(x + 1) + B/(x + 3), with A = (x - 1)/(x + 3)|_{x=-1} = -2/2 = -1 and B = (x - 1)/(x + 1)|_{x=-3} = -4/-2 = 2. Therefore F(x) = 2x + 1 - 1/(x + 1) + 2/(x + 3).",
+    "student_mistake": "The student set up a strictly proper expansion A/(x + 1) + B/(x + 3) for an improper rational function (numerator degree 3 ≥ denominator degree 2) without first performing polynomial long division to split off the polynomial part."
+  },
+  {
+    "id": "7-1",
+    "topic": "Difference equations: delay (causal) form vs advance form and real-time realizability",
+    "source_pages": [
+      "page-253",
+      "page-254",
+      "page-269"
+    ],
+    "conversation_history": "Tutor: In the savings-account example the balance obeys the delay-form difference equation y[n] − a·y[n−1] = x[n] with a = 1 + r. If we replace n by n+1, we get the advance form y[n+1] − a·y[n] = x[n+1]. Suppose you had to actually build this system in hardware to run in real time. Which of the two forms would you realize, and why? \n Student: They're the same equation, just relabeled, so I figure I could build either one. I'd probably go with the advance form. \n Tutor: Say more about that — what building blocks would the block diagram need, and is an 'advance' something a real-time system can actually perform on a live signal? \n Student: Sure. I'd realize the advance form y[n+1] − a·y[n] = x[n+1] directly. Rearranged it's y[n+1] = a·y[n] + x[n+1], so at each step I take the current balance y[n], scale it by a, and add the input to get the next value. It only uses things I already have, so the advance operator E is perfectly realizable in real time — the delay form is just an equivalent rewrite with no real advantage for hardware.",
+    "ground_truth_solution": "Only the delay form is realizable in real time. A causal (real-time) system must produce its output at instant n using only present/past inputs and past outputs, so its block diagram may contain only the three basic causal elements: adders, scalar multipliers, and unit-delay blocks (the unit delay is D = E^-1). The advance form is written with the advance operator E, where E{y[n]} = y[n+1]; an advance (predictor) element would require future samples, which is noncausal and cannot be built. Reindexing to y[n+1] = a*y[n] + x[n+1] does not make it causal: it is the equation written at time n+1, and computing that output still needs the input sample x[n+1] arriving one step in the future relative to the current time n. To actually implement the system you convert it to the delay form y[n] = a*y[n-1] + x[n] (Eq. 3.3), whose realization uses a single unit delay on the output and is therefore causal and realizable. As the text states, 'The delay form is more natural because operation of delay is causal, hence realizable. In contrast, advance operation, being noncausal, is unrealizable.' The advance form is retained purely for mathematical convenience (its equations look like the continuous-time D-operator form and lead to the variable z rather than the clumsier z^-1 in transform analysis), not because it can be built.",
+    "student_mistake": "The student claims the advance form (written with the advance operator E) is directly realizable in real time, not recognizing that advancing a signal is noncausal and that only the delay form, built from unit-delay elements, can be implemented causally."
+  },
+  {
+    "id": "7-2",
+    "topic": "Zero-input response as a combination of discrete-time characteristic modes gamma^n",
+    "source_pages": [
+      "page-270",
+      "page-271",
+      "page-279"
+    ],
+    "conversation_history": "Tutor: Let's find the zero-input response of the LTID system y[n+2] − 0.6y[n+1] − 0.16y[n] = 5x[n+2]. Start by writing its characteristic equation and its roots.\n Student: The characteristic polynomial is γ² − 0.6γ − 0.16 = (γ + 0.2)(γ − 0.8), so the characteristic roots are γ₁ = −0.2 and γ₂ = 0.8.\n Tutor: Exactly right. Now write the general form of the zero-input response y₀[n] built from those two roots.\n Student: Since the roots are the natural frequencies, I use them the same way as in the continuous-time case, where the characteristic modes are e^{λt}. So each root γ gives a mode e^{γn}, and the zero-input response is y₀[n] = c₁e^{−0.2n} + c₂e^{0.8n}, with c₁ and c₂ fixed by the initial conditions.",
+    "ground_truth_solution": "In discrete time the characteristic mode associated with a root gamma is the geometric sequence gamma^n, NOT e^{gamma*n}. This comes straight from the zero-input equation Q[E]y0[n] = 0: a solution of the form c*gamma^n works precisely because E^k{gamma^n} = gamma^{n+k} = gamma^k * gamma^n, i.e. advancing gamma^n by k units just multiplies it by the constant gamma^k. So with gamma1 = -0.2 and gamma2 = 0.8 the correct zero-input response is y0[n] = c1*(-0.2)^n + c2*(0.8)^n (for n >= 0), with c1, c2 determined from the initial conditions. The e^{gamma*n} form is wrong on two counts. First, it is the continuous-time template. Second, it does not even produce the same numerical sequence, root by root: for gamma1 = -0.2 the correct mode is (-0.2)^n, but the student's e^{-0.2n} = (e^{-0.2})^n = (0.8187)^n has base 0.8187 (not -0.2) and, being e^{lambda*n}, is always positive, so it can never reproduce (-0.2)^n, which alternates sign with n; for gamma2 = 0.8 the correct mode is (0.8)^n, a decaying sequence, but the student's e^{0.8n} = (e^{0.8})^n = (2.2255)^n has base 2.2255 and grows. So neither substituted mode matches its root. Exponentials only appear when a root is itself written in polar form gamma = |gamma|*e^{j*beta}, and even then the mode is (|gamma|*e^{j*beta})^n = |gamma|^n * e^{j*beta*n}, which is still just gamma^n.",
+    "student_mistake": "The student writes the discrete-time characteristic modes as e^{gamma*n} (the continuous-time exponential form) instead of gamma^n, giving y0[n] = c1*e^{-0.2n} + c2*e^{0.8n} rather than c1*(-0.2)^n + c2*(0.8)^n.",
+    "_corrected": true
+  },
+  {
+    "id": "7-3",
+    "topic": "Iterative solution of a difference equation: correctly seeding the recursion from initial conditions",
+    "source_pages": [
+      "page-268"
+    ],
+    "conversation_history": "Tutor: We're solving the difference equation y[n+2] = y[n+1] − 0.24y[n] + x[n+2] − 2x[n+1] iteratively, with initial conditions y[−1] = 2 and y[−2] = 1 and causal input x[n] = n·u[n]. To get the first output y[0], which value of n do you substitute, and what expression do you get? \n Student: To land y[0] on the left side I need n + 2 = 0, so I substitute n = −2. That gives y[0] = y[−1] − 0.24y[−2] + x[0] − 2x[−1]. \n Tutor: Good setup for the substitution. Now plug in the numbers. \n Student: Since x[n] = n·u[n], both x[0] and x[−1] are 0, so the input terms drop out. Then I fill in the initial conditions: y[0] = y[−2] − 0.24·y[−1] = 1 − 0.24(2) = 1 − 0.48 = 0.52.",
+    "ground_truth_solution": "With n = -2 the recursion reads y[0] = y[-1] - 0.24*y[-2] + x[0] - 2*x[-1]. The y[n+1] term is y[-1] = 2 (the more recent stored sample) and the y[n] term is y[-2] = 1 (the older one); the input samples are x[0] = 0 and x[-1] = 0. So y[0] = 2 - 0.24(1) + 0 - 0 = 2 - 0.24 = 1.76. The student's 0.52 comes from putting the older value y[-2] = 1 where y[-1] belongs and the newer value y[-1] = 2 where y[-2] belongs — a swap of the two stored past samples. Getting these two delay taps right is critical because the error propagates through the whole recursion: the next step (n = -1) gives y[1] = y[0] - 0.24*y[-1] + x[1] - 2*x[0] = 1.76 - 0.24(2) + 1 - 0 = 2.28, then y[2] = y[1] - 0.24*y[0] + x[2] - 2*x[1] = 2.28 - 0.24(1.76) + 2 - 2 = 1.8576, and so on. A single mis-seeded initial value corrupts every subsequent sample.",
+    "student_mistake": "When substituting the initial conditions the student swapped y[-1] and y[-2] into the wrong delay slots — using y[-2]=1 for the y[n+1] term and y[-1]=2 for the y[n] term — obtaining y[0] = 0.52 instead of the correct 1.76."
+  },
+  {
+    "id": "7-4",
+    "topic": "Periodicity of discrete-time sinusoids: cos(Omega n) is periodic only if Omega/2pi is rational, and the period N must be an integer",
+    "source_pages": [
+      "page-252"
+    ],
+    "conversation_history": "Tutor: Consider the discrete-time signal x[n] = cos(3n), where the 3 is in radians per sample. Is this signal periodic, and if so, what is its fundamental period N? \n Student: It's a cosine, so it's periodic. To find the period I make the argument advance by one full 2π: I set 3N = 2π, which gives N = 2π/3. \n Tutor: Before you finish — think about what kind of number N is allowed to be for a discrete-time signal, and whether every discrete cosine is guaranteed to repeat. \n Student: N = 2π/3 ≈ 2.09 samples, so the fundamental period is about 2.09, which I'd just round to N ≈ 2. Discrete-time sinusoids are always periodic, exactly like continuous ones — the period simply doesn't have to come out to a whole number.",
+    "ground_truth_solution": "A discrete-time signal is periodic only if x[n + N] = x[n] for some POSITIVE INTEGER N; the period is a whole number of samples and can never be a fraction like 2.09. For x[n] = cos(Omega n), periodicity requires cos(Omega(n + N)) = cos(Omega n) for all n, i.e. Omega*N = 2*pi*k for some integer k. This forces N = 2*pi*k / Omega, which has an integer solution only when Omega/(2*pi) is a rational number. Here Omega = 3, so Omega/(2*pi) = 3/(2*pi) is irrational; there is no integer pair (N, k) with 3N = 2*pi*k, so x[n] = cos(3n) is NOT periodic. (As the text notes, 'a sinusoid cos(Omega n) is periodic only if Omega is a rational multiple of 2pi,' because the period of a discrete-time sinusoid must be an integer.) The continuous-time signal cos(3t) is periodic with period 2pi/3 seconds, but sampling destroys that unless Omega/2pi is rational. For contrast, x[n] = cos((pi/6)n) has Omega/(2*pi) = 1/12, which is rational: Omega*N = 2*pi*k gives N = 12k, so its fundamental period is the integer N = 12.",
+    "student_mistake": "The student assumes cos(3n) must be periodic and reports a non-integer period N = 2pi/3 = 2.09, not recognizing that a discrete-time period must be a positive integer and that cos(Omega n) is periodic only when Omega/2pi is rational (here 3/2pi is irrational, so cos(3n) is not periodic at all)."
+  },
+  {
+    "id": "8-1",
+    "topic": "BIBO vs. marginal (asymptotic) stability of LTID systems",
+    "source_pages": [
+      "page-299",
+      "page-301",
+      "page-303",
+      "page-304"
+    ],
+    "conversation_history": "Tutor: Let's analyze the LTID system y[n+3] + 2y[n+2] + (3/2)y[n+1] + (1/2)y[n] = x[n+1]. Its characteristic polynomial factors as (γ + 1)(γ^2 + γ + 1/2). Can you find the characteristic roots? \n Student: The quadratic γ^2 + γ + 1/2 has roots at −0.5 ± j0.5, so the three characteristic roots are γ = −1 and γ = −0.5 ± j0.5. \n Tutor: Good. Now place them relative to the unit circle and tell me whether the system is BIBO stable. \n Student: The complex pair −0.5 ± j0.5 has magnitude √0.5 ≈ 0.707, so those two are inside the circle, and γ = −1 sits exactly on the unit circle. Since no root is outside the circle, the system is marginally stable, and marginal stability keeps the output bounded — so the system is BIBO stable as well.",
+    "ground_truth_solution": "BIBO stability requires the impulse response to be absolutely summable, sum_n |h[n]| < infinity. A characteristic root on the unit circle contributes a mode (-1)^n whose magnitude is 1 for every n, so that mode is not absolutely summable and the sum diverges: the system is BIBO-UNSTABLE. Marginal stability (no roots outside the unit circle and one or more unrepeated roots on it) is an internal-stability classification, and per the textbook a marginally stable system is BIBO-unstable; a bounded input matching the boundary mode drives the output to infinity (resonance). So this system is marginally stable internally but BIBO-unstable, exactly as in Example 3.27(c) where the roots -1, -0.5 +/- j0.5 give a 'BIBO-unstable but marginally stable' system. Marginal stability is therefore NOT a form of BIBO stability.",
+    "student_mistake": "The student concludes the system is BIBO stable because it is marginally stable, but a characteristic root exactly on the unit circle (gamma = -1) makes the system BIBO-unstable."
+  },
+  {
+    "id": "8-2",
+    "topic": "Discrete-time stability criterion |gamma| < 1 vs. continuous-time Re(gamma) < 0",
+    "source_pages": [
+      "page-299",
+      "page-301",
+      "page-303"
+    ],
+    "conversation_history": "Tutor: Consider the LTID system y[n+2] + 2.5y[n+1] + y[n] = x[n+1] − 2x[n]. To test its stability, start from the characteristic polynomial γ^2 + 2.5γ + 1. What are its roots? \n Student: It factors as (γ + 0.5)(γ + 2), so the characteristic roots are γ = −0.5 and γ = −2. \n Tutor: Right. Now apply the appropriate stability criterion for a discrete-time system and classify it. \n Student: Both roots are real and negative: −0.5 and −2 each have a negative real part, so they lie in the left half of the complex plane. Since all the roots are in the left-half plane, the system is stable.",
+    "ground_truth_solution": "For a discrete-time (LTID) system the stability test is on the MAGNITUDE of the characteristic roots: the system is asymptotically stable iff every root satisfies |gamma| < 1 (inside the unit circle). Here |-0.5| = 0.5 < 1 (inside), but |-2| = 2 > 1 (outside the unit circle). One root outside the unit circle makes the system asymptotically unstable, and (assuming it is controllable and observable) BIBO-unstable as well: the impulse-response mode (-2)^n grows without bound and is not absolutely summable. The left-half-plane / Re(gamma) < 0 test belongs to CONTINUOUS-time systems, whose modes are e^{lambda t}; discrete-time modes are gamma^n, so it is the unit circle, not the imaginary axis, that separates stable from unstable. This matches Example 3.27(a): 'Because |-2| > 1 (-2 lies outside the unit circle), the system is BIBO-unstable and also asymptotically unstable.'",
+    "student_mistake": "The student applies the continuous-time left-half-plane test (Re(gamma) < 0) to a discrete-time system instead of the correct unit-circle test |gamma| < 1, wrongly calling it stable."
+  },
+  {
+    "id": "8-3",
+    "topic": "Discrete convolution sum mechanics (flip-and-shift of h)",
+    "source_pages": [
+      "page-282",
+      "page-283",
+      "page-288"
+    ],
+    "conversation_history": "Tutor: Let's compute a zero-state response by convolution. The input is x[n] with x[0] = 2, x[1] = 3 (zero otherwise), and the impulse response is h[n] with h[0] = 1, h[1] = 4 (zero otherwise). Using y[n] = Σ_k x[k] h[n − k], what is y[1]? \n Student: Lining up the terms, y[1] = x[0]h[1] + x[1]h[2] = 2·4 + 3·0 = 8. \n Tutor: Walk me through how you decided which h term to pair with x[0] and which with x[1]. \n Student: I let the shift and the index move the same way: for the term with x[k] I take h[1 + k], so x[0] pairs with h[1] and x[1] pairs with h[2]. Since h[2] = 0, only the first product survives, giving y[1] = 8.",
+    "ground_truth_solution": "The convolution sum is y[n] = sum_k x[k] h[n - k]: the argument of h must be n - k, meaning h is flipped about the origin and then shifted by n, not advanced as h[n + k]. For y[1], k ranges over the nonzero samples of x, k = 0 and k = 1: y[1] = x[0]h[1-0] + x[1]h[1-1] = x[0]h[1] + x[1]h[0] = 2*4 + 3*1 = 8 + 3 = 11. Checking the full output: y[0] = x[0]h[0] = 2, y[1] = 11, y[2] = x[1]h[1] = 12, so y = {2, 11, 12}, of length 2 + 2 - 1 = 3 (consistent with the width property). Using h[n + k] instead computes a correlation rather than a convolution and omits the x[1]h[0] pairing, which is why the student loses the '+3'.",
+    "student_mistake": "In the convolution sum the student uses h[n + k] (h[1 + k]) instead of the flipped h[n - k], so h is never time-reversed and the y[1] = 8 result drops the x[1]h[0] term (correct value is 11)."
+  },
+  {
+    "id": "8-4",
+    "topic": "Impulse response h[n] as zero-state response, not zero-input response",
+    "source_pages": [
+      "page-280",
+      "page-282",
+      "page-286",
+      "page-298"
+    ],
+    "conversation_history": "Tutor: For the system in Example 3.18 the unit impulse response is h[n] = [(−0.2)^n + 4(0.8)^n] u[n], and the characteristic roots are −0.2 and 0.8. In one sentence, what does h[n] represent? \n Student: It's built entirely out of the characteristic modes (−0.2)^n and (0.8)^n of the system. \n Tutor: The modes do appear in it. But which response is h[n] itself — the zero-input response or the zero-state response? \n Student: It must be the zero-input response. Since h[n] is made purely of the characteristic modes, and those modes describe how the system behaves on its own, h[n] is the system's response with no external input applied — the zero-input response.",
+    "ground_truth_solution": "By definition, h[n] is the system's response to the unit-impulse INPUT delta[n] when the system is initially at rest (all initial conditions zero): delta[n] => h[n]. It is therefore a ZERO-STATE response, driven by an external input, and it is uniquely determined by the system; it is the h[n] used in y[n] = x[n] * h[n]. The ZERO-INPUT response is the opposite situation: no external input (x[n] = 0) with nonzero initial conditions, giving a linear combination of the characteristic modes whose arbitrary constants are fixed by those initial conditions. The confusion is understandable because h[n] does CONTAIN the characteristic modes (its natural-response part, here (-0.2)^n and (0.8)^n), but containing the modes does not make it the zero-input response: h[n] is produced by an impulse input with the system at rest, while the zero-input response is produced by the initial state with no input. So h[n] characterizes the external-input (zero-state) behavior, not the zero-input behavior.",
+    "student_mistake": "The student identifies h[n] as the zero-input (characteristic-mode) response, whereas h[n] is by definition the zero-STATE response of the system to the input delta[n] with all initial conditions zero."
+  }
+]
